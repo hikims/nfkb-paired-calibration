@@ -1,0 +1,43 @@
+{
+  "prefix": "fit_P4_il1r_only",
+  "variant": "P4",
+  "free_parameters": [
+    "s",
+    "kappa",
+    "p65_scale",
+    "kappa_p65"
+  ],
+  "theta": {
+    "p65_scale": 4.017534099879828e-05,
+    "s": 0.005573884095283588,
+    "kappa": 1.0000657691906718e-06,
+    "kappa_p65": 0.9999999999980023,
+    "K": 999934.2351346302,
+    "qh": 5573.517529546475,
+    "K_p65": 1.0000000000019977
+  },
+  "Q": 3.627919237592811,
+  "n_obs": 6,
+  "n_params": 4,
+  "dof": 2,
+  "Q_per_dof": 1.8139596187964055,
+  "chi2_tail_prob_approx": 0.1630074100471988,
+  "AIC": 11.627919237592812,
+  "AICc": 51.62791923759281,
+  "near_bounds": [
+    "kappa",
+    "p65_scale",
+    "kappa_p65"
+  ],
+  "optimizer_success": true,
+  "readout_nodes": {
+    "p65": "p50_p65",
+    "ikba": "IkBa_release_signal"
+  },
+  "scenario": "il1r_only",
+  "replicates": 512,
+  "dt": 0.01,
+  "horizon": 40.0,
+  "parameterization": "slope_curvature",
+  "note": "config=study.json, mapping=default, scenario=il1r_only"
+}

@@ -1,0 +1,23 @@
+{
+  "null": "fit_P4ah",
+  "alt": null,
+  "n": 200,
+  "bootstrap_replicates_per_fit": 256,
+  "variance_df": 0,
+  "resample": "columns",
+  "Q_observed_null": 6.114541629210532,
+  "gof_p_value_mc": 0.155,
+  "gof_p_value_chi2_approx": 0.013407417741861319,
+  "joint_threshold_95_mc": 18.64723520500814,
+  "joint_threshold_chi2": 11.070497693516351,
+  "profile_threshold_95_mc": {
+    "a": 4.8256834604481265,
+    "kappa": 2.821544515549274,
+    "A_p65": 5.827117560019547,
+    "kappa_p65": 3.21607522274481,
+    "hill": 5.063142656290987
+  },
+  "profile_threshold_chi2_1dof": 3.841,
+  "Q_null_refit_mean": 3.4651982570437685,
+  "Q_null_refit_sd": 4.802104852793245
+}

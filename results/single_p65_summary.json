@@ -1,0 +1,42 @@
+{
+  "prefix": "single_p65",
+  "variant": "P1h",
+  "free_parameters": [
+    "a",
+    "kappa",
+    "hill"
+  ],
+  "theta": {
+    "kappa": 1.0000000000000023e-06,
+    "hill": 0.5221642165407029,
+    "a": 0.03353581001157751,
+    "p65_scale": 1.0,
+    "K": 999999.9999999977,
+    "qh": 45.55059977881101,
+    "s": 4.555059977881112e-05,
+    "A_p65": 36.44047982304881
+  },
+  "Q": 2.6052160051922053,
+  "n_obs": 3,
+  "n_params": 3,
+  "dof": 0,
+  "Q_per_dof": null,
+  "chi2_tail_prob_approx": null,
+  "AIC": 8.605216005192204,
+  "AICc": NaN,
+  "near_bounds": [
+    "kappa"
+  ],
+  "optimizer_success": true,
+  "readout_nodes": {
+    "p65": "p50_p65"
+  },
+  "scenario": "canonical",
+  "replicates": 1024,
+  "dt": 0.02,
+  "horizon": 40.0,
+  "parameterization": "power_curvature",
+  "p65_offset_factor": null,
+  "extra_parameters": [],
+  "note": "readout p65 only"
+}

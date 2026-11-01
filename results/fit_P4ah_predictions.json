@@ -1,0 +1,90 @@
+{
+  "fit": "fit_P4ah",
+  "variant": "P4ah",
+  "theta": {
+    "kappa": 1.000071918231568e-06,
+    "kappa_p65": 0.9999999999891378,
+    "A_p65": 0.2195590138613223,
+    "hill": 1.4725082929099986,
+    "a": 0.0005422294162620581,
+    "K": 999928.0869402922,
+    "qh": 370840.2300831953,
+    "K_p65": 1.0000000000108622,
+    "p65_scale": 7.400727997204678e-07,
+    "s": 0.37086690025673713
+  },
+  "locked_at_utc": "2026-10-09T06:16:11.088913+00:00",
+  "result_sha256": "fe4e78f8c2f0ab3e6b5457c3e5b2ca9101fc734e1e5863268145d1c1d2744eb0",
+  "predictions": [
+    {
+      "readout": "p65",
+      "dose_ug_ml": 5.0,
+      "predicted_ratio": 0.7973511349038841,
+      "mc_se_ratio": 0.0012253073854768767,
+      "used_for_calibration": false
+    },
+    {
+      "readout": "p65",
+      "dose_ug_ml": 10.0,
+      "predicted_ratio": 0.7858649948962909,
+      "mc_se_ratio": 0.0012603586917388542,
+      "used_for_calibration": false
+    },
+    {
+      "readout": "p65",
+      "dose_ug_ml": 25.0,
+      "predicted_ratio": 0.7663278164642552,
+      "mc_se_ratio": 0.0013048538501373647,
+      "used_for_calibration": false
+    },
+    {
+      "readout": "p65",
+      "dose_ug_ml": 75.0,
+      "predicted_ratio": 0.6948366525083157,
+      "mc_se_ratio": 0.0015715886178417188,
+      "used_for_calibration": false
+    },
+    {
+      "readout": "p65",
+      "dose_ug_ml": 150.0,
+      "predicted_ratio": 0.5965196957257749,
+      "mc_se_ratio": 0.001980060045220013,
+      "used_for_calibration": false
+    },
+    {
+      "readout": "ikba",
+      "dose_ug_ml": 5.0,
+      "predicted_ratio": 0.9943618031448955,
+      "mc_se_ratio": 7.524419104585615e-05,
+      "used_for_calibration": false
+    },
+    {
+      "readout": "ikba",
+      "dose_ug_ml": 10.0,
+      "predicted_ratio": 0.984606158617192,
+      "mc_se_ratio": 0.00020236408670011428,
+      "used_for_calibration": false
+    },
+    {
+      "readout": "ikba",
+      "dose_ug_ml": 25.0,
+      "predicted_ratio": 0.9445866553599552,
+      "mc_se_ratio": 0.0006843551819757962,
+      "used_for_calibration": false
+    },
+    {
+      "readout": "ikba",
+      "dose_ug_ml": 75.0,
+      "predicted_ratio": 0.7913034119083333,
+      "mc_se_ratio": 0.0020079025374408945,
+      "used_for_calibration": false
+    },
+    {
+      "readout": "ikba",
+      "dose_ug_ml": 150.0,
+      "predicted_ratio": 0.6178441456227695,
+      "mc_se_ratio": 0.0026806520979298465,
+      "used_for_calibration": false
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "source_name": "p65_Ikba_data.pptx",
+  "source_sha256": "5637729b9b913df83077bc3aceb62cb8aa03670418f77dfcd4b92280a648f139",
+  "extraction": "python-pptx tables; displayed normalized values preserved",
+  "rows": 30,
+  "column_pairing": "not established"
+}

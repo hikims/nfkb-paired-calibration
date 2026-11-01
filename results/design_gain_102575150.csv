@@ -1,0 +1,3 @@
+design,added_doses,n_rep,generator,n_sets,fit_failures,p_correct_selection,mc_se,s_sd_log,SYNTHETIC
+"10,25,75,150","10,25,75,150",3,fit_P2h,100,0,0.89,0.031288975694324025,1.1142028066776068,True
+"10,25,75,150","10,25,75,150",3,fit_P4ah,100,0,1.0,0.0,1.3665440400171156,True

@@ -1,0 +1,4 @@
+check,value
+delta_Q at stored optimum,0.0
+1D vs min over grid column at s=0.001,8.472628297500812
+1D vs min over grid column at s=0.003162,0.6632000691890774

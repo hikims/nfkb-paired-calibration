@@ -1,0 +1,42 @@
+{
+  "prefix": "single_ikba",
+  "variant": "P1h",
+  "free_parameters": [
+    "a",
+    "kappa",
+    "hill"
+  ],
+  "theta": {
+    "kappa": 1.000000000000004e-06,
+    "hill": 1.4973372883436546,
+    "a": 0.0004871218811570007,
+    "p65_scale": 1.0,
+    "K": 999999.999999996,
+    "qh": 469527.8616314762,
+    "s": 0.4695278616314781,
+    "A_p65": 375622.289305181
+  },
+  "Q": 3.4691950032482026,
+  "n_obs": 3,
+  "n_params": 3,
+  "dof": 0,
+  "Q_per_dof": null,
+  "chi2_tail_prob_approx": null,
+  "AIC": 9.469195003248203,
+  "AICc": NaN,
+  "near_bounds": [
+    "kappa"
+  ],
+  "optimizer_success": true,
+  "readout_nodes": {
+    "ikba": "IkBa_release_signal"
+  },
+  "scenario": "canonical",
+  "replicates": 1024,
+  "dt": 0.02,
+  "horizon": 40.0,
+  "parameterization": "power_curvature",
+  "p65_offset_factor": null,
+  "extra_parameters": [],
+  "note": "readout ikba only"
+}

@@ -1,0 +1,41 @@
+{
+  "prefix": "fit_P1",
+  "variant": "P1",
+  "free_parameters": [
+    "s",
+    "kappa"
+  ],
+  "theta": {
+    "s": 0.00467202686511573,
+    "kappa": 1.0000000000000237e-06,
+    "p65_scale": 1.0,
+    "K": 999999.9999999764,
+    "qh": 4672.026865115619,
+    "a": 0.00467202686511573,
+    "A_p65": 3737.621492092496
+  },
+  "Q": 70.87916243624753,
+  "n_obs": 6,
+  "n_params": 2,
+  "dof": 4,
+  "Q_per_dof": 17.71979060906188,
+  "chi2_tail_prob_approx": 1.480330929435477e-14,
+  "AIC": 74.87916243624753,
+  "AICc": 78.87916243624753,
+  "near_bounds": [
+    "kappa"
+  ],
+  "optimizer_success": true,
+  "readout_nodes": {
+    "p65": "p50_p65",
+    "ikba": "IkBa_release_signal"
+  },
+  "scenario": "canonical",
+  "replicates": 4096,
+  "dt": 0.02,
+  "horizon": 40.0,
+  "parameterization": "slope_curvature",
+  "p65_offset_factor": null,
+  "extra_parameters": [],
+  "note": "config=study.json, mapping=default, scenario=canonical, init_from=None"
+}

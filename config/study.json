@@ -1,0 +1,125 @@
+{
+  "analysis_label": "Unified fixed-GLS study in slope-curvature parameterization (s = qh/K, kappa = 1/K)",
+  "model": {
+    "horizon": 40.0,
+    "dt": 0.02,
+    "replicates": 64,
+    "seed": 12345,
+    "weights": "random",
+    "fixed_weight": 0.5,
+    "rb": 0.75,
+    "sigma": 0.01,
+    "alpha_scale": 1.0,
+    "beta_scale": 1.0,
+    "scenario": "canonical",
+    "feedback_on": false,
+    "isolate_branches": false,
+    "cross_branch_scale": 0.0,
+    "stimulus_level": 1.0
+  },
+  "observations": {
+    "readouts": [
+      "p65",
+      "ikba"
+    ],
+    "acknowledge_proxy_maps": true,
+    "map_status": "Exploratory assumption, not an established phosphorylation-to-state equivalence",
+    "background_fraction": {
+      "p65": 0.0,
+      "ikba": 0.0
+    },
+    "readout_nodes": {}
+  },
+  "fit": {
+    "train_doses": [
+      50.0,
+      100.0,
+      200.0
+    ],
+    "objective": "gls_log_ratio",
+    "bounds": {
+      "qh": [
+        0.0,
+        100.0
+      ],
+      "K": [
+        0.1,
+        100000.0
+      ],
+      "p65_scale": [
+        0.0,
+        5.0
+      ],
+      "s": [
+        1e-05,
+        1.0
+      ],
+      "kappa": [
+        1e-06,
+        1.0
+      ],
+      "K_p65": [
+        1.0,
+        1000000.0
+      ],
+      "kappa_p65": [
+        1e-06,
+        1.0
+      ],
+      "A_p65": [
+        0.0001,
+        1000.0
+      ],
+      "hill": [
+        0.3,
+        6.0
+      ]
+    },
+    "initial": {
+      "qh": 1.0,
+      "K": 50.0,
+      "p65_scale": 1.0,
+      "s": 0.02,
+      "kappa": 0.02,
+      "K_p65": 50.0,
+      "kappa_p65": 0.02,
+      "A_p65": 0.5,
+      "hill": 1.0
+    },
+    "multistarts": 3,
+    "max_nfev": 120,
+    "optimizer_seed": 20260915,
+    "parameterization": "slope_curvature",
+    "fixed_shape": {
+      "hill": 1.0,
+      "K_p65": -1.0
+    }
+  },
+  "prediction_doses": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0,
+    150.0,
+    200.0
+  ],
+  "interpretation": {
+    "model_time_unit": "uncalibrated; horizon=40 is not 40 laboratory minutes and is not an assumed equilibrium",
+    "stimulus": "Original canonical scenario used as effective LPS upstream-input surrogate, not a literal assertion that LPS stimulates TNFR/IL1R",
+    "noise": "sigma and uniform edge-weight ensemble are fixed assumptions; not inferred from WB SD",
+    "uncertainty": "Fixed working GLS, explicit replicate assumptions. No automatic biological p-values or confidence intervals.",
+    "parameterization": "s is the initial slope of the dose function per ug/mL; kappa = 1/K is its curvature. kappa -> lower bound means a linear (non-saturating) input over the tested range; K = 1/kappa, qh = s*K.",
+    "hill": "common Hill exponent of the treatment input at all sites (P1h/P2h/P4ah); hill = 1 recovers the hyperbolic input of P1/P2/P4a"
+  },
+  "project_root": "..",
+  "dataset": {
+    "data": "data/western_blot.csv",
+    "metadata": "data/metadata.json"
+  },
+  "error_model": {
+    "name": "paired",
+    "paired_shrinkage": 0.1,
+    "status": "paired design confirmed by the experimental co-author (Manuscript_R1.docx Section 2.3, 2026-10-08); independent_pooled kept as a sensitivity alternative"
+  }
+}

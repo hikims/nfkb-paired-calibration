@@ -1,0 +1,32 @@
+[
+  {
+    "archive_path": "GitHub/parameter_sensitivity/src/nfkb_model.hpp",
+    "snapshot": "original_reference/parameter_sensitivity/src/nfkb_model.hpp",
+    "sha256": "3c954a53511e077f6276614ad4eb920d1d2c280cbda16882cd71965835c27d72"
+  },
+  {
+    "archive_path": "GitHub/parameter_sensitivity/src/nfkb_model.cpp",
+    "snapshot": "original_reference/parameter_sensitivity/src/nfkb_model.cpp",
+    "sha256": "e5e276d8fd2cc2aee13782b3cdbe266b161bc722ed6b9e86562cbea3776c4e3b"
+  },
+  {
+    "archive_path": "GitHub/parameter_sensitivity/src/main_nfkb.cpp",
+    "snapshot": "original_reference/parameter_sensitivity/src/main_nfkb.cpp",
+    "sha256": "f9475657398395001e6344340fb65ea3bb6ea576e2f8941f1f0382b013fe576e"
+  },
+  {
+    "archive_path": "GitHub/fucoxanthin_dose_response/src/nfkb_model.hpp",
+    "snapshot": "original_reference/fucoxanthin_dose_response/src/nfkb_model.hpp",
+    "sha256": "c926de17a88c975f0aecc98c25bf98f0f1761eb6762e08f5b0e61cc3e51fec50"
+  },
+  {
+    "archive_path": "GitHub/fucoxanthin_dose_response/src/nfkb_model.cpp",
+    "snapshot": "original_reference/fucoxanthin_dose_response/src/nfkb_model.cpp",
+    "sha256": "27d3b31e7c5e2b32ed20eca9bbf74475d5b42a2adeaa7989775a2a1400d1bcc1"
+  },
+  {
+    "archive_path": "GitHub/fucoxanthin_dose_response/src/main_nfkb.cpp",
+    "snapshot": "original_reference/fucoxanthin_dose_response/src/main_nfkb.cpp",
+    "sha256": "2c98b9f60b0674f73e17eed283af09c931c1e0a59bb324fc39c5d18c650d34ea"
+  }
+]

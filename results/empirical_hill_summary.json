@@ -1,0 +1,33 @@
+{
+  "Q": 6.854732553895206,
+  "n_obs": 6,
+  "n_params": 5,
+  "dof": 1,
+  "chi2_tail_prob_approx": 0.008840678870985741,
+  "AIC": 16.854732553895207,
+  "AICc": NaN,
+  "parameters": [
+    {
+      "readout": "p65",
+      "E": 0.48910770235281964,
+      "K": 41.21306296401991,
+      "hill": 1.1954063180425936,
+      "objective": 4.799758285230747,
+      "joint_objective": 6.854732553895206,
+      "objective_name": "gls_log_ratio",
+      "optimizer_success": true,
+      "n_parameters_total": 5
+    },
+    {
+      "readout": "ikba",
+      "E": 0.9999999999999999,
+      "K": 222.50818289720482,
+      "hill": 1.1954063180425936,
+      "objective": 2.0549742686644605,
+      "joint_objective": 6.854732553895206,
+      "objective_name": "gls_log_ratio",
+      "optimizer_success": true,
+      "n_parameters_total": 5
+    }
+  ]
+}

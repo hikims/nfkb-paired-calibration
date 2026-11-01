@@ -1,0 +1,17 @@
+experiment/viability.png
+experiment/western_ikba.png
+experiment/western_p65.png
+fit_P4ah/joint_h0_hill.png
+fit_P4ah/prediction_bands_ikba.png
+fit_P4ah/prediction_bands_p65.png
+fit_P4ah/profile_A_p65.png
+fit_P4ah/profile_a.png
+fit_P4ah/profile_hill.png
+fit_P4ah/profile_kappa.png
+fit_P4ah/profile_kappa_p65.png
+paper/dose_response_ikba.png
+paper/dose_response_p65.png
+paper/residuals.png
+paper_offset/dose_response_ikba.png
+paper_offset/dose_response_p65.png
+single_readouts/profile_a_by_readout.png

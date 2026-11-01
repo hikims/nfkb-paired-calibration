@@ -1,0 +1,3 @@
+design,added_doses,n_rep,generator,n_sets,fit_failures,p_correct_selection,mc_se,s_sd_log,SYNTHETIC
+current,-,3,fit_P2h,100,0,0.92,0.027129319932501065,1.0721395502653315,True
+current,-,3,fit_P4ah,100,0,1.0,0.0,1.2882696085990455,True

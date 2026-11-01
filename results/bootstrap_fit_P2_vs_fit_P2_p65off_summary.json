@@ -1,0 +1,19 @@
+{
+  "null": "fit_P2",
+  "alt": "fit_P2_p65off",
+  "n": 200,
+  "bootstrap_replicates_per_fit": 128,
+  "Q_observed_null": 8.255433411467582,
+  "gof_p_value_mc": 0.025,
+  "gof_p_value_chi2_approx": 0.04101735738945201,
+  "joint_threshold_95_mc": NaN,
+  "joint_threshold_chi2": 7.8147279032511765,
+  "profile_threshold_95_mc": "not computed (use --profile-cal)",
+  "profile_threshold_chi2_1dof": 3.841,
+  "Q_null_refit_mean": 3.364854720372484,
+  "Q_null_refit_sd": 2.2727082952862925,
+  "Q_observed_alt": 3.8302443916447304,
+  "dQ_observed": 4.425189019822851,
+  "dQ_p_value_mc": 0.045,
+  "dQ_95_quantile_under_null": 4.18849876050182
+}

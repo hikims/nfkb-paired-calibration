@@ -1,0 +1,43 @@
+{
+  "prefix": "fit_P4_ikba_to_ikk",
+  "variant": "P4",
+  "free_parameters": [
+    "s",
+    "kappa",
+    "p65_scale",
+    "kappa_p65"
+  ],
+  "theta": {
+    "p65_scale": 7.893839406423216e-15,
+    "s": 0.019105845103695465,
+    "kappa": 1.0000000007008354e-06,
+    "kappa_p65": 1.000000000008115e-06,
+    "K": 999999.9992991645,
+    "qh": 19105.84509030541,
+    "K_p65": 999999.999991885
+  },
+  "Q": 10.240628992226881,
+  "n_obs": 6,
+  "n_params": 4,
+  "dof": 2,
+  "Q_per_dof": 5.120314496113441,
+  "chi2_tail_prob_approx": 0.005974143754538305,
+  "AIC": 18.24062899222688,
+  "AICc": 58.24062899222688,
+  "near_bounds": [
+    "kappa",
+    "p65_scale",
+    "kappa_p65"
+  ],
+  "optimizer_success": true,
+  "readout_nodes": {
+    "p65": "p50_p65",
+    "ikba": "NEMO_IKKa_IKKb"
+  },
+  "scenario": "canonical",
+  "replicates": 512,
+  "dt": 0.01,
+  "horizon": 40.0,
+  "parameterization": "slope_curvature",
+  "note": "config=study.json, mapping=ikba_to_ikk, scenario=canonical"
+}

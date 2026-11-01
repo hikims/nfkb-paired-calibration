@@ -1,0 +1,20 @@
+{
+  "grid_points": 225,
+  "hill": 1.0,
+  "doses": [
+    25.0,
+    50.0,
+    75.0,
+    100.0,
+    150.0,
+    200.0,
+    300.0
+  ],
+  "replicates": 512,
+  "active_points (IkBa suppression >= min_effect at max dose)": 156,
+  "min_effect": 0.02,
+  "active_points_with_p65_ratio_above_ikba_ratio_at_any_dose": 0,
+  "all_points_with_p65_ratio_above_ikba_ratio_at_any_dose": 0,
+  "largest_excess_of_p65_over_ikba_ratio": -6.619125150320038e-06,
+  "note": "p65 ratio > IkBa ratio means weaker predicted suppression of p65 than of the upstream IkBa signal"
+}

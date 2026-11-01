@@ -1,0 +1,17 @@
+{
+  "null": "fit_P1",
+  "alt": "fit_P2",
+  "n": 200,
+  "bootstrap_replicates_per_fit": 128,
+  "Q_observed_null": 15.723071095738193,
+  "gof_p_value_mc": 0.0,
+  "gof_p_value_chi2_approx": 0.003414188351278974,
+  "profile_threshold_95_mc": 5.966549002024517,
+  "profile_threshold_chi2_1dof": 3.841,
+  "Q_null_refit_mean": 4.156772544416836,
+  "Q_null_refit_sd": 2.791931118377834,
+  "Q_observed_alt": 8.255433411467582,
+  "dQ_observed": 7.467637684270612,
+  "dQ_p_value_mc": 0.0,
+  "dQ_95_quantile_under_null": 4.8528786347819235
+}

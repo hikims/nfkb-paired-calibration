@@ -1,0 +1,3 @@
+readout,E,K,hill,objective,joint_objective,objective_name,optimizer_success,n_parameters_total
+p65,0.5265257920957019,46.255799073701716,1.0,4.098158448333899,10.641015921325348,gls_log_ratio,True,4
+ikba,0.9999999999999999,227.35418059245293,1.0,6.54285747299145,10.641015921325348,gls_log_ratio,True,4

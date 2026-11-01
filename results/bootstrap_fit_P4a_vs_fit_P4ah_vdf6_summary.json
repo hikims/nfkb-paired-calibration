@@ -1,0 +1,20 @@
+{
+  "null": "fit_P4a",
+  "alt": "fit_P4ah",
+  "n": 100,
+  "bootstrap_replicates_per_fit": 256,
+  "variance_df": 6,
+  "Q_observed_null": 24.875388999147162,
+  "gof_p_value_mc": 0.0,
+  "gof_p_value_chi2_approx": 3.966230146887843e-06,
+  "joint_threshold_95_mc": 11.868886030436544,
+  "joint_threshold_chi2": 9.487729036781154,
+  "profile_threshold_95_mc": "not computed (use --profile-cal)",
+  "profile_threshold_chi2_1dof": 3.841,
+  "Q_null_refit_mean": 2.868453574829357,
+  "Q_null_refit_sd": 2.9751678785828397,
+  "Q_observed_alt": 6.114541629210532,
+  "dQ_observed": 18.76084736993663,
+  "dQ_p_value_mc": 0.0,
+  "dQ_95_quantile_under_null": 4.650881118198872
+}

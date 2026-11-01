@@ -1,0 +1,19 @@
+{
+  "compound_label": "A. fukudo",
+  "lps_ug_ml": 1.0,
+  "cell_type": "RAW 264.7 murine macrophages (KCLB)",
+  "extract_method": "whole-plant 95% ethanol ultrasonic extraction (3x, 1 h), rotary evaporation, freeze-dried",
+  "solvent": "DMSO stock; 0.1% (v/v) DMSO final in all groups including vehicle",
+  "pretreatment_minutes": 0,
+  "harvest_minutes_after_lps": 60,
+  "replicate_structure": "paired: 3 independent biological experiments; within each experiment vehicle, LPS and 50/100/200 were cultured, treated and blotted concurrently (Manuscript_R1.docx Section 2.3, 2026-10-08)",
+  "pairing_confirmed": true,
+  "columns_are_independent_biological_units": true,
+  "phosphorylation_sites": {
+    "p65": "Ser536 (CST #3033)",
+    "ikba": "Ser32 (CST #2859)"
+  },
+  "loading_control_quantification": "beta-actin (CST #4967) blotted as loading control; ratios use phospho/total only",
+  "notes": "column_k = independent experiment k; LPS and treated lanes of the same column come from the same experiment (paired). Source: co-author Manuscript_R1.docx and 'Supplementary Figure (data).xlsx' (values identical to western_blot.csv).",
+  "detection": "ECL on X-ray film; ImageJ 1.54g densitometry"
+}
