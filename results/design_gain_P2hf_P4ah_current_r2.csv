@@ -1,0 +1,3 @@
+design,added_doses,n_rep,generator,n_sets,fit_failures,p_correct_selection,mc_se,s_sd_log,SYNTHETIC,threshold_fixed,threshold_design_calibrated,false_selection_fixed,alt_selected_fixed,alt_selected_calibrated
+current,-,3,fit_P2h_p65off,100,0,0.81,0.03923009049186606,,True,6.0,0.7303789251652388,0.0,,
+current,-,3,fit_P4ah,100,0,0.12,0.03249615361854384,,True,6.0,0.7303789251652388,,0.0,0.0

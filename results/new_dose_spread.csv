@@ -1,151 +1,127 @@
 readout,dose_ug_ml,spread_log,spread_over_measurement_sd,most_suppressed,least_suppressed
-p65,10.0,0.18930902567094743,2.213376419712073,"2                fit_P1
-2                fit_P2
-2                fit_P3
-2                fit_P4
-2    fit_P4_ikba_to_ikk
-2      fit_P4_il1r_only
-2    fit_P2_ikba_to_ikk
-Name: fit, dtype: object","2                fit_P1
-2                fit_P2
-2                fit_P3
-2                fit_P4
-2    fit_P4_ikba_to_ikk
-2      fit_P4_il1r_only
-2    fit_P2_ikba_to_ikk
+p65,150.0,0.2917660004505915,5.490422961041445,"8            fit_P1
+8            fit_P2
+8           fit_P4a
+8     fit_P2_p65off
+8           fit_P1h
+8           fit_P2h
+8          fit_P4ah
+8    fit_P2h_p65off
+8    fit_P0h_p65off
+8     fit_P1_p65off
+Name: fit, dtype: object","8            fit_P1
+8            fit_P2
+8           fit_P4a
+8     fit_P2_p65off
+8           fit_P1h
+8           fit_P2h
+8          fit_P4ah
+8    fit_P2h_p65off
+8    fit_P0h_p65off
+8     fit_P1_p65off
 Name: fit, dtype: object"
-p65,5.0,0.18179945578782283,2.1255755087804458,"1                fit_P1
-1                fit_P2
-1                fit_P3
-1                fit_P4
-1    fit_P4_ikba_to_ikk
-1      fit_P4_il1r_only
-1    fit_P2_ikba_to_ikk
-Name: fit, dtype: object","1                fit_P1
-1                fit_P2
-1                fit_P3
-1                fit_P4
-1    fit_P4_ikba_to_ikk
-1      fit_P4_il1r_only
-1    fit_P2_ikba_to_ikk
+p65,25.0,0.24015302550327083,4.519175240947979,"3            fit_P1
+3            fit_P2
+3           fit_P4a
+3     fit_P2_p65off
+3           fit_P1h
+3           fit_P2h
+3          fit_P4ah
+3    fit_P2h_p65off
+3    fit_P0h_p65off
+3     fit_P1_p65off
+Name: fit, dtype: object","3            fit_P1
+3            fit_P2
+3           fit_P4a
+3     fit_P2_p65off
+3           fit_P1h
+3           fit_P2h
+3          fit_P4ah
+3    fit_P2h_p65off
+3    fit_P0h_p65off
+3     fit_P1_p65off
 Name: fit, dtype: object"
-p65,25.0,0.18126633849085677,2.1193423709262773,"3                fit_P1
-3                fit_P2
-3                fit_P3
-3                fit_P4
-3    fit_P4_ikba_to_ikk
-3      fit_P4_il1r_only
-3    fit_P2_ikba_to_ikk
-Name: fit, dtype: object","3                fit_P1
-3                fit_P2
-3                fit_P3
-3                fit_P4
-3    fit_P4_ikba_to_ikk
-3      fit_P4_il1r_only
-3    fit_P2_ikba_to_ikk
+p65,75.0,0.2315856598243905,4.357955423812608,"5            fit_P1
+5            fit_P2
+5           fit_P4a
+5     fit_P2_p65off
+5           fit_P1h
+5           fit_P2h
+5          fit_P4ah
+5    fit_P2h_p65off
+5    fit_P0h_p65off
+5     fit_P1_p65off
+Name: fit, dtype: object","5            fit_P1
+5            fit_P2
+5           fit_P4a
+5     fit_P2_p65off
+5           fit_P1h
+5           fit_P2h
+5          fit_P4ah
+5    fit_P2h_p65off
+5    fit_P0h_p65off
+5     fit_P1_p65off
 Name: fit, dtype: object"
-ikba,150.0,0.15437393031598023,1.9205658552610696,"8                fit_P1
-8                fit_P2
-8                fit_P3
-8                fit_P4
-8    fit_P4_ikba_to_ikk
-8      fit_P4_il1r_only
-8    fit_P2_ikba_to_ikk
-Name: fit, dtype: object","8                fit_P1
-8                fit_P2
-8                fit_P3
-8                fit_P4
-8    fit_P4_ikba_to_ikk
-8      fit_P4_il1r_only
-8    fit_P2_ikba_to_ikk
+ikba,150.0,0.09863297379708036,3.3285320433999925,"8            fit_P1
+8            fit_P2
+8           fit_P4a
+8     fit_P2_p65off
+8           fit_P1h
+8           fit_P2h
+8          fit_P4ah
+8    fit_P2h_p65off
+8    fit_P0h_p65off
+8     fit_P1_p65off
+Name: fit, dtype: object","8            fit_P1
+8            fit_P2
+8           fit_P4a
+8     fit_P2_p65off
+8           fit_P1h
+8           fit_P2h
+8          fit_P4ah
+8    fit_P2h_p65off
+8    fit_P0h_p65off
+8     fit_P1_p65off
 Name: fit, dtype: object"
-p65,150.0,0.1577114128385914,1.843941254566318,"8                fit_P1
-8                fit_P2
-8                fit_P3
-8                fit_P4
-8    fit_P4_ikba_to_ikk
-8      fit_P4_il1r_only
-8    fit_P2_ikba_to_ikk
-Name: fit, dtype: object","8                fit_P1
-8                fit_P2
-8                fit_P3
-8                fit_P4
-8    fit_P4_ikba_to_ikk
-8      fit_P4_il1r_only
-8    fit_P2_ikba_to_ikk
+ikba,75.0,0.09146637645802308,3.0866834205015983,"5            fit_P1
+5            fit_P2
+5           fit_P4a
+5     fit_P2_p65off
+5           fit_P1h
+5           fit_P2h
+5          fit_P4ah
+5    fit_P2h_p65off
+5    fit_P0h_p65off
+5     fit_P1_p65off
+Name: fit, dtype: object","5            fit_P1
+5            fit_P2
+5           fit_P4a
+5     fit_P2_p65off
+5           fit_P1h
+5           fit_P2h
+5          fit_P4ah
+5    fit_P2h_p65off
+5    fit_P0h_p65off
+5     fit_P1_p65off
 Name: fit, dtype: object"
-p65,75.0,0.13220421921741937,1.5457144759220462,"5                fit_P1
-5                fit_P2
-5                fit_P3
-5                fit_P4
-5    fit_P4_ikba_to_ikk
-5      fit_P4_il1r_only
-5    fit_P2_ikba_to_ikk
-Name: fit, dtype: object","5                fit_P1
-5                fit_P2
-5                fit_P3
-5                fit_P4
-5    fit_P4_ikba_to_ikk
-5      fit_P4_il1r_only
-5    fit_P2_ikba_to_ikk
-Name: fit, dtype: object"
-ikba,75.0,0.09829533034607879,1.2228920699750045,"5                fit_P1
-5                fit_P2
-5                fit_P3
-5                fit_P4
-5    fit_P4_ikba_to_ikk
-5      fit_P4_il1r_only
-5    fit_P2_ikba_to_ikk
-Name: fit, dtype: object","5                fit_P1
-5                fit_P2
-5                fit_P3
-5                fit_P4
-5    fit_P4_ikba_to_ikk
-5      fit_P4_il1r_only
-5    fit_P2_ikba_to_ikk
-Name: fit, dtype: object"
-ikba,25.0,0.05678297452082004,0.7064369081076459,"3                fit_P1
-3                fit_P2
-3                fit_P3
-3                fit_P4
-3    fit_P4_ikba_to_ikk
-3      fit_P4_il1r_only
-3    fit_P2_ikba_to_ikk
-Name: fit, dtype: object","3                fit_P1
-3                fit_P2
-3                fit_P3
-3                fit_P4
-3    fit_P4_ikba_to_ikk
-3      fit_P4_il1r_only
-3    fit_P2_ikba_to_ikk
-Name: fit, dtype: object"
-ikba,10.0,0.029715399353382813,0.3696892425860986,"2                fit_P1
-2                fit_P2
-2                fit_P3
-2                fit_P4
-2    fit_P4_ikba_to_ikk
-2      fit_P4_il1r_only
-2    fit_P2_ikba_to_ikk
-Name: fit, dtype: object","2                fit_P1
-2                fit_P2
-2                fit_P3
-2                fit_P4
-2    fit_P4_ikba_to_ikk
-2      fit_P4_il1r_only
-2    fit_P2_ikba_to_ikk
-Name: fit, dtype: object"
-ikba,5.0,0.01652679459117343,0.20560982883413267,"1                fit_P1
-1                fit_P2
-1                fit_P3
-1                fit_P4
-1    fit_P4_ikba_to_ikk
-1      fit_P4_il1r_only
-1    fit_P2_ikba_to_ikk
-Name: fit, dtype: object","1                fit_P1
-1                fit_P2
-1                fit_P3
-1                fit_P4
-1    fit_P4_ikba_to_ikk
-1      fit_P4_il1r_only
-1    fit_P2_ikba_to_ikk
+ikba,25.0,0.07901659187656461,2.6665449483709085,"3            fit_P1
+3            fit_P2
+3           fit_P4a
+3     fit_P2_p65off
+3           fit_P1h
+3           fit_P2h
+3          fit_P4ah
+3    fit_P2h_p65off
+3    fit_P0h_p65off
+3     fit_P1_p65off
+Name: fit, dtype: object","3            fit_P1
+3            fit_P2
+3           fit_P4a
+3     fit_P2_p65off
+3           fit_P1h
+3           fit_P2h
+3          fit_P4ah
+3    fit_P2h_p65off
+3    fit_P0h_p65off
+3     fit_P1_p65off
 Name: fit, dtype: object"

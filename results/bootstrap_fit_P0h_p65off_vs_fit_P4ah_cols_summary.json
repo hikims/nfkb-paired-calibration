@@ -1,0 +1,27 @@
+{
+  "null": "fit_P0h_p65off",
+  "alt": "fit_P4ah",
+  "n": 200,
+  "bootstrap_replicates_per_fit": 256,
+  "variance_df": 0,
+  "resample": "columns",
+  "Q_observed_null": 5.480284243896298,
+  "gof_p_value_mc": 0.22,
+  "gof_p_value_chi2_approx": 0.13982260494888918,
+  "joint_threshold_95_mc": 17.626565275897644,
+  "joint_threshold_chi2": 7.8147279032511765,
+  "profile_threshold_95_mc": "not computed (use --profile-cal)",
+  "profile_threshold_chi2_1dof": 3.841,
+  "Q_null_refit_mean": 4.050206903803626,
+  "Q_null_refit_sd": 5.617226214996746,
+  "Q_observed_alt": 6.114541629210532,
+  "dQ_observed": -0.6342573853142337,
+  "dQ_p_value_mc": 0.735,
+  "dQ_95_quantile_under_null": 3.6527899792164233,
+  "shards": [
+    "bootstrap_fit_P0h_p65off_vs_fit_P4ah_cols_part0-50.csv",
+    "bootstrap_fit_P0h_p65off_vs_fit_P4ah_cols_part100-150.csv",
+    "bootstrap_fit_P0h_p65off_vs_fit_P4ah_cols_part150-200.csv",
+    "bootstrap_fit_P0h_p65off_vs_fit_P4ah_cols_part50-100.csv"
+  ]
+}

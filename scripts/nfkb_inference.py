@@ -222,8 +222,10 @@ def fit_model(df:pd.DataFrame,config:dict,variant:str="P1",engine:Engine|None=No
         S_full=np.asarray(config["fit"]["log_ratio_covariance"],float) if covariance is not None else np.eye(len(logobs))
         Sinv_mask=np.linalg.solve(S_full,p65_mask)
     log_f={"value":0.0}
+    fixed_log_f=config["fit"].get("fixed_log_f_p65")      # profile over f: hold the offset at this value instead of profiling it analytically
     def offset_for(r):
         if not free_offset: return 0.0
+        if fixed_log_f is not None: return float(fixed_log_f)
         return float(-(Sinv_mask@r)/(Sinv_mask@p65_mask))
     def residual(x):
         prediction=predictor.predict(doses,unpack(x)).T.ravel()
@@ -283,20 +285,54 @@ def fit_model(df:pd.DataFrame,config:dict,variant:str="P1",engine:Engine|None=No
     return Fit(result,predictor)
 
 
-def profile_fit(df:pd.DataFrame,fit:Fit,points:int=9)->pd.DataFrame:
+def profile_fit(df:pd.DataFrame,fit:Fit,points:int=9,continuation:bool=False,
+                refine_jump:float|None=None,refine_max_delta:float=20.0,refine_levels:int=0)->pd.DataFrame:
+    """Fix each free parameter on a grid (uniform in the transformed coordinate) and refit the others.
+
+    continuation : besides the warm start at the optimum, start every grid point from the solution of its
+                   neighbour towards the optimum and keep the lower Q (removes optimizer spikes)
+    refine_jump  : after the grid, bisect every interval whose end points differ by more than refine_jump in
+                   delta_objective while the lower end lies below refine_max_delta, at most refine_levels times
+                   per interval; the crossing of any cut-off below refine_max_delta is then bracketed within
+                   (grid spacing)/2**refine_levels in the transformed coordinate (rows flagged refined=True)
+    """
     if points<3: raise ValueError("Profile requires at least three grid points")
     r=fit.result;config=r["config"];rows=[]
+    fixed0=dict(r.get("fixed_profile_parameters") or {})   # parameters held fixed in the fit itself (e.g. q_p65 = 0) stay fixed
+    def solve(name,value,starts):
+        best=None
+        for th in starts:
+            f=fit_model(df,config,r["variant"],fixed={**fixed0,name:float(value)},initial=th,multistarts=1,predictor=fit.predictor)
+            if best is None or f.result["objective"]<best.result["objective"]: best=f
+        return best
+    def row(name,value,f,refined):
+        return {"parameter":name,"fixed_value":float(value),"objective":f.result["objective"],
+                "delta_objective":f.result["objective"]-r["objective"],
+                "optimizer_success":f.result["optimizer_success"],"refined":refined,**f.result["theta"]}
     for name in r["free_parameters"]:
         lo,hi=config["fit"]["bounds"][name]
         grid=np.array([inverse(name,x) for x in np.linspace(transform(name,lo),transform(name,hi),points)])
         grid=np.clip(np.unique(np.r_[grid,r["theta"][name]]),lo,hi)
-        for value in grid:
-            f=fit_model(df,config,r["variant"],fixed={name:float(value)},initial=r["theta"],
-                        multistarts=1,predictor=fit.predictor)
-            rows.append({"parameter":name,"fixed_value":float(value),"objective":f.result["objective"],
-                         "delta_objective":f.result["objective"]-r["objective"],
-                         "optimizer_success":f.result["optimizer_success"],**f.result["theta"]})
-    return pd.DataFrame(rows)
+        sol={}
+        i0=int(np.argmin(np.abs(grid-r["theta"][name])))
+        for i in list(range(i0,len(grid)))+list(range(i0-1,-1,-1)):   # outwards from the optimum in both directions
+            starts=[r["theta"]]
+            prev=i-1 if i>i0 else i+1
+            if continuation and i!=i0 and grid[prev] in sol: starts.append(sol[grid[prev]].result["theta"])
+            sol[grid[i]]=solve(name,grid[i],starts)
+        for v in grid: rows.append(row(name,v,sol[v],False))
+        if refine_jump and refine_levels>0:
+            intervals=[(grid[i],grid[i+1],0) for i in range(len(grid)-1)]
+            while intervals:
+                a,b,level=intervals.pop()
+                da=sol[a].result["objective"]-r["objective"];db=sol[b].result["objective"]-r["objective"]
+                if level>=refine_levels or abs(da-db)<=refine_jump or min(da,db)>refine_max_delta: continue
+                m=float(np.clip(inverse(name,0.5*(transform(name,a)+transform(name,b))),lo,hi))
+                if m in sol: continue
+                starts=[r["theta"]]+([sol[a].result["theta"],sol[b].result["theta"]] if continuation else [])
+                sol[m]=solve(name,m,starts);rows.append(row(name,m,sol[m],True))
+                intervals+=[(a,m,level+1),(m,b,level+1)]
+    return pd.DataFrame(rows).sort_values(["parameter","fixed_value"]).reset_index(drop=True)
 
 
 def empirical_fit(df:pd.DataFrame,config:dict,predict_doses,shared_hill:bool=False)->tuple[pd.DataFrame,pd.DataFrame]:

@@ -117,3 +117,31 @@ def write_figure_index() -> None:
     FIGURE.mkdir(parents=True, exist_ok=True)
     items = sorted(str(p.relative_to(FIGURE)) for p in FIGURE.rglob("*.png"))
     (FIGURE / "figure_index.txt").write_text("\n".join(items) + ("\n" if items else ""), encoding="utf-8")
+
+
+def bootstrap_summary(out: pd.DataFrame, r0: dict, alt: dict | None, null_name: str, alt_name: str | None, n: int, replicates: int,
+                      variance_df: int, resample: str, profile_cal: bool, n_obs: int) -> dict:
+    """Summary of a parametric-bootstrap table (calc_11; also used by calc_25 after merging shards)."""
+    from scipy.stats import chi2
+    n_par = len(r0["free_parameters"]); q_obs_null = r0["objective"]
+    summary = {"null": null_name, "alt": alt_name, "n": n, "bootstrap_replicates_per_fit": replicates, "variance_df": variance_df, "resample": resample,
+               "Q_observed_null": q_obs_null, "gof_p_value_mc": float(np.mean(out.Q_null_refit >= q_obs_null)),
+               "gof_p_value_chi2_approx": float(chi2.sf(q_obs_null, n_obs - n_par)),
+               "joint_threshold_95_mc": float(np.quantile(out.delta_joint, 0.95)), "joint_threshold_chi2": float(chi2.ppf(0.95, n_par)),
+               "profile_threshold_95_mc": {c[len("delta_profile_"):]: float(np.quantile(out[c], 0.95)) for c in out.columns if c.startswith("delta_profile_")} if profile_cal else "not computed (use --profile-cal)",
+               "profile_threshold_chi2_1dof": 3.841,
+               "Q_null_refit_mean": float(out.Q_null_refit.mean()), "Q_null_refit_sd": float(out.Q_null_refit.std(ddof=1))}
+    if alt:
+        q_obs_alt = alt["objective"]; dq_obs = q_obs_null - q_obs_alt
+        summary.update({"Q_observed_alt": q_obs_alt, "dQ_observed": dq_obs, "dQ_p_value_mc": float(np.mean(out.dQ >= dq_obs)),
+                        "dQ_95_quantile_under_null": float(np.quantile(out.dQ, 0.95))})
+    return summary
+
+
+def warm_start(theta: dict) -> dict:
+    """Starting point of a refit taken from a stored fit. With the free scale factor f the direct p65 multiplier p65_scale
+    of the real-data fit lies on its lower bound (1e-16); least_squares started there can stop early in the remaining
+    directions, so the multiplier is moved into the interior and the optimizer decides whether it returns to the bound."""
+    t = dict(theta)
+    if t.get("p65_scale", 1.0) < 1e-3: t["p65_scale"] = 0.02
+    return t

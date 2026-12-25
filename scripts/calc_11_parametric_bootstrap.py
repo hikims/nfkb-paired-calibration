@@ -36,16 +36,20 @@ ap.add_argument("--multistarts", type=int, default=2); ap.add_argument("--seed",
 ap.add_argument("--profile-cal", action="store_true", help="also calibrate the 1-D profile cut-off: fix each parameter at its generating value and refit the others")
 ap.add_argument("--variance-df", type=int, default=0, help="propagate the uncertainty of the plug-in covariance: for each synthetic set the generating covariance is scaled per readout block by chi2_df/df (df = residual df of the within-experiment variance, 6 for the paired model); the refits keep the fixed working covariance, as in the observed-data analysis")
 ap.add_argument("--resample", choices=["ratios", "columns"], default="ratios", help="ratios: draw the log-ratio vector and keep the fixed working covariance (old behaviour); columns: regenerate the experiment-level values, then re-estimate the ratios and the paired covariance from every synthetic set and refit with that covariance (recommended; do not combine with --variance-df)")
+ap.add_argument("--range", nargs=2, type=int, default=None, metavar=("B0", "B1"), help="compute replicates B0 <= b < B1 only; the RNG replay keeps the synthetic sets identical to those of a full run, the rows go to bootstrap_<tag>_part<B0>-<B1>.csv and no summary is written (merge with calc_25_merge_bootstrap.py)")
+ap.add_argument("--tag", default="", help="suffix of the output files (after the automatic tag)")
 ap.add_argument("--only", default=None, help="comma-separated replicate indices to recompute (same synthetic data via RNG replay); the existing CSV/summary are updated in place")
 a = ap.parse_args()
 
 fit0, df = load_fit(a.null); r0 = fit0.result
+FIX0 = dict(r0.get("fixed_profile_parameters") or {})          # e.g. {"p65_scale": 0} for the candidate without a direct p65 input
+FREE_F = bool(r0["config"]["fit"].get("free_p65_offset", False))
 cfg = deepcopy(r0["config"]); cfg["model"]["replicates"] = a.replicates; cfg["fit"]["multistarts"] = a.multistarts
 S = np.asarray(cfg["fit"]["log_ratio_covariance"], float); L = np.linalg.cholesky(S)
 readouts, doses = r0["readouts"], [float(d) for d in r0["train_doses"]]
 alt = None
 if a.alt:
-    fita, _ = load_fit(a.alt); alt = fita.result
+    fita, _ = load_fit(a.alt); alt = fita.result; FIXA = dict(alt.get("fixed_profile_parameters") or {})
     cfg_alt = deepcopy(alt["config"]); cfg_alt["model"]["replicates"] = a.replicates; cfg_alt["fit"]["multistarts"] = a.multistarts
     cfg_alt["fit"]["free_p65_offset"] = bool(alt["config"]["fit"].get("free_p65_offset", False))
 
@@ -53,6 +57,7 @@ engine = Engine()
 # the null model re-evaluated at the bootstrap path count (its own Q is the reference for the profile threshold)
 pred0 = Predictor(cfg, engine)
 yhat = np.log(pred0.predict(np.array(doses), r0["theta"])).T.ravel()
+if FREE_F: yhat = yhat + np.log(r0["p65_offset_factor"]) * np.array([ro == "p65" for ro in readouts for _ in doses])   # the generator is the full fitted model, including the observation scale factor f
 y_obs = np.log(observed_vector(df, readouts, doses))
 q_obs_null = r0["objective"]; q_obs_alt = alt["objective"] if alt else None
 
@@ -108,7 +113,8 @@ def synthetic_df(y_star: np.ndarray) -> pd.DataFrame:
 
 rng = np.random.default_rng(a.seed); rows = []
 only = set(int(x) for x in a.only.split(",")) if a.only else None
-tag = a.null + (f"_vs_{a.alt}" if a.alt else "") + (f"_vdf{a.variance_df}" if a.variance_df > 0 else "") + ("_cols" if cols_mode else "")
+tag = a.null + (f"_vs_{a.alt}" if a.alt else "") + (f"_vdf{a.variance_df}" if a.variance_df > 0 else "") + ("_cols" if cols_mode else "") + a.tag
+def wanted(b): return (only is None or b in only) and (a.range is None or a.range[0] <= b < a.range[1])
 if only:
     prev = pd.read_csv(RESULTS / f"bootstrap_{tag}.csv")
     if len(prev) != a.n: raise SystemExit(f"--n must equal the stored replicate count ({len(prev)}) so that the RNG replay matches")
@@ -116,7 +122,7 @@ block = np.array([ro for ro in readouts for _ in doses])     # readout of each r
 for b in range(a.n):
     if cols_mode:
         d_star = synthetic_columns(rng)                         # drawn before the --only test so that the RNG replay matches
-        if only and b not in only: continue
+        if not wanted(b): continue
         y_star = np.log(observed_vector(d_star, readouts, doses))
         S_b, _ = covariance_for(d_star, cfg, err_name, shrink)  # paired covariance re-estimated from this synthetic set
         L_b = np.linalg.cholesky(S_b); cfg_b = deepcopy(cfg); cfg_b["fit"]["log_ratio_covariance"] = S_b.tolist()
@@ -127,20 +133,25 @@ for b in range(a.n):
             scale = {ro: np.sqrt(rng.chisquare(a.variance_df) / a.variance_df) for ro in readouts}
             z = z * np.array([scale[ro] for ro in block])
         y_star = yhat + z
-        if only and b not in only: continue
+        if not wanted(b): continue
         d_star = synthetic_df(y_star); L_b = L; cfg_b = cfg
         if alt: cfg_alt_b = cfg_alt
-    f_null = fit_model(d_star, cfg_b, r0["variant"], engine=engine, initial=r0["theta"])      # warm start at the generating parameters (plus perturbed starts)
+    f_null = fit_model(d_star, cfg_b, r0["variant"], engine=engine, initial=warm_start(r0["theta"]), fixed=FIX0 or None)      # warm start at the generating parameters (plus perturbed starts)
     e_true = np.linalg.solve(L_b, (yhat - y_star)); q_true = float(e_true @ e_true)          # Q at the generating theta (with this set's covariance)
     row = {"replicate": b, "Q_null_refit": f_null.result["objective"], "Q_null_true_theta": q_true,
            "delta_joint": q_true - f_null.result["objective"],
            **{f"null_{k}": v for k, v in f_null.result["theta"].items() if k in r0["free_parameters"]}}
+    if FREE_F: row["null_f"] = f_null.result["p65_offset_factor"]
     if a.profile_cal:
         for p_ in r0["free_parameters"]:
-            f_p = fit_model(d_star, cfg_b, r0["variant"], engine=engine, fixed={p_: r0["theta"][p_]}, initial=f_null.result["theta"])
+            f_p = fit_model(d_star, cfg_b, r0["variant"], engine=engine, fixed={**FIX0, p_: r0["theta"][p_]}, initial=warm_start(f_null.result["theta"]))
             row[f"delta_profile_{p_}"] = f_p.result["objective"] - f_null.result["objective"]
+        if FREE_F:   # the observation scale factor: hold log f at its generating value and refit the network parameters
+            cfg_f = deepcopy(cfg_b); cfg_f["fit"]["fixed_log_f_p65"] = float(np.log(r0["p65_offset_factor"]))
+            f_p = fit_model(d_star, cfg_f, r0["variant"], engine=engine, fixed=FIX0 or None, initial=warm_start(f_null.result["theta"]))
+            row["delta_profile_f"] = f_p.result["objective"] - f_null.result["objective"]
     if alt:
-        f_alt = fit_model(d_star, cfg_alt_b, alt["variant"], engine=engine, initial=alt["theta"])
+        f_alt = fit_model(d_star, cfg_alt_b, alt["variant"], engine=engine, initial=warm_start(alt["theta"]), fixed=FIXA or None)
         row["Q_alt_refit"] = f_alt.result["objective"]; row["dQ"] = row["Q_null_refit"] - row["Q_alt_refit"]
     if cols_mode:
         for j, ro in enumerate(readouts): row[f"sigma_within_{ro}"] = float(np.sqrt(len(gen[ro]["ids"]) * S_b[j * len(doses), j * len(doses)] / 2))
@@ -148,6 +159,8 @@ for b in range(a.n):
     if (b + 1) % 10 == 0: print(f"{b + 1}/{a.n} done", flush=True)
 
 out = pd.DataFrame(rows)
+if a.range:
+    part = RESULTS / f"bootstrap_{tag}_part{a.range[0]}-{a.range[1]}.csv"; out.to_csv(part, index=False); print("->", part); raise SystemExit(0)
 if only:   # merge the recomputed rows into the stored table (a lower Q for either model replaces the old value)
     prev = prev.set_index("replicate"); new = out.set_index("replicate")
     for b in new.index:
@@ -158,17 +171,6 @@ if only:   # merge the recomputed rows into the stored table (a lower Q for eith
         prev.loc[b, "delta_joint"] = prev.loc[b, "Q_null_true_theta"] - prev.loc[b, "Q_null_refit"]
     out = prev.reset_index()
 out.to_csv(RESULTS / f"bootstrap_{tag}.csv", index=False)
-n_par = len(r0["free_parameters"])
-summary = {"null": a.null, "alt": a.alt, "n": a.n, "bootstrap_replicates_per_fit": a.replicates, "variance_df": a.variance_df, "resample": a.resample,
-           "Q_observed_null": q_obs_null, "gof_p_value_mc": float(np.mean(out.Q_null_refit >= q_obs_null)),
-           "gof_p_value_chi2_approx": float(__import__("scipy.stats", fromlist=["chi2"]).chi2.sf(q_obs_null, len(yhat) - n_par)),
-           "joint_threshold_95_mc": float(np.quantile(out.delta_joint, 0.95)), "joint_threshold_chi2": float(__import__("scipy.stats", fromlist=["chi2"]).chi2.ppf(0.95, n_par)),
-           "profile_threshold_95_mc": {p_: float(np.quantile(out[f"delta_profile_{p_}"], 0.95)) for p_ in r0["free_parameters"]} if a.profile_cal else "not computed (use --profile-cal)",
-           "profile_threshold_chi2_1dof": 3.841,
-           "Q_null_refit_mean": float(out.Q_null_refit.mean()), "Q_null_refit_sd": float(out.Q_null_refit.std(ddof=1))}
-if alt:
-    dq_obs = q_obs_null - q_obs_alt
-    summary.update({"Q_observed_alt": q_obs_alt, "dQ_observed": dq_obs, "dQ_p_value_mc": float(np.mean(out.dQ >= dq_obs)),
-                    "dQ_95_quantile_under_null": float(np.quantile(out.dQ, 0.95))})
+summary = bootstrap_summary(out, r0, alt, a.null, a.alt, a.n, a.replicates, a.variance_df, a.resample, a.profile_cal, len(yhat))
 (RESULTS / f"bootstrap_{tag}_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
 print(json.dumps(summary, indent=2)); print("->", RESULTS / f"bootstrap_{tag}_summary.json")

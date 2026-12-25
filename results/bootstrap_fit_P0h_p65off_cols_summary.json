@@ -1,0 +1,28 @@
+{
+  "null": "fit_P0h_p65off",
+  "alt": null,
+  "n": 200,
+  "bootstrap_replicates_per_fit": 256,
+  "variance_df": 0,
+  "resample": "columns",
+  "Q_observed_null": 5.480284243896298,
+  "gof_p_value_mc": 0.22,
+  "gof_p_value_chi2_approx": 0.13982260494888918,
+  "joint_threshold_95_mc": 17.626565275897644,
+  "joint_threshold_chi2": 7.8147279032511765,
+  "profile_threshold_95_mc": {
+    "a": 5.852858315569902,
+    "kappa": 2.930155588671374,
+    "hill": 6.06459193041184,
+    "f": 5.706784717860202
+  },
+  "profile_threshold_chi2_1dof": 3.841,
+  "Q_null_refit_mean": 4.050206903803626,
+  "Q_null_refit_sd": 5.617226214996746,
+  "shards": [
+    "bootstrap_fit_P0h_p65off_cols_part0-50.csv",
+    "bootstrap_fit_P0h_p65off_cols_part100-150.csv",
+    "bootstrap_fit_P0h_p65off_cols_part150-200.csv",
+    "bootstrap_fit_P0h_p65off_cols_part50-100.csv"
+  ]
+}

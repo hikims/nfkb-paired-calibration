@@ -1,0 +1,33 @@
+{
+  "null": "fit_P2h",
+  "alt": "fit_P4ah",
+  "n": 500,
+  "bootstrap_replicates_per_fit": 256,
+  "variance_df": 0,
+  "resample": "columns",
+  "Q_observed_null": 28.742920957092842,
+  "gof_p_value_mc": 0.002,
+  "gof_p_value_chi2_approx": 5.735271970646907e-07,
+  "joint_threshold_95_mc": 15.952297574116146,
+  "joint_threshold_chi2": 9.487729036781154,
+  "profile_threshold_95_mc": "not computed (use --profile-cal)",
+  "profile_threshold_chi2_1dof": 3.841,
+  "Q_null_refit_mean": 3.6508826357539563,
+  "Q_null_refit_sd": 4.109499027238478,
+  "Q_observed_alt": 6.114541629210532,
+  "dQ_observed": 22.62837932788231,
+  "dQ_p_value_mc": 0.0,
+  "dQ_95_quantile_under_null": 4.825644843769057,
+  "shards": [
+    "bootstrap_fit_P2h_vs_fit_P4ah_cols_B500_part0-50.csv",
+    "bootstrap_fit_P2h_vs_fit_P4ah_cols_B500_part100-150.csv",
+    "bootstrap_fit_P2h_vs_fit_P4ah_cols_B500_part150-200.csv",
+    "bootstrap_fit_P2h_vs_fit_P4ah_cols_B500_part200-250.csv",
+    "bootstrap_fit_P2h_vs_fit_P4ah_cols_B500_part250-300.csv",
+    "bootstrap_fit_P2h_vs_fit_P4ah_cols_B500_part300-350.csv",
+    "bootstrap_fit_P2h_vs_fit_P4ah_cols_B500_part350-400.csv",
+    "bootstrap_fit_P2h_vs_fit_P4ah_cols_B500_part400-450.csv",
+    "bootstrap_fit_P2h_vs_fit_P4ah_cols_B500_part450-500.csv",
+    "bootstrap_fit_P2h_vs_fit_P4ah_cols_B500_part50-100.csv"
+  ]
+}
