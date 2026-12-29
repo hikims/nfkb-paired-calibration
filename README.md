@@ -74,7 +74,7 @@ main fit, 2048 per profile point, 512 per bootstrap refit, B = 200). Run them in
                               # goodness of fit, ΔQ contrasts, profile cut-offs, prediction bands, design thresholds
 ./run_paired_pipeline.sh D    # leave-one-dose-out, numerical checks, setting and error-model sensitivity,
                               # single-readout fits, ordering scan, predictions, virtual design
-./paper_figures.sh            # Figures 2–6 and S1, S3, S4 from results/ (no simulation)
+./paper_figures.sh            # Figures 2–6 and S1–S3 from results/ (no simulation)
 ```
 
 Stage C (plug-in variance propagation, `--variance-df 6`) is kept for comparison; the paper reports
