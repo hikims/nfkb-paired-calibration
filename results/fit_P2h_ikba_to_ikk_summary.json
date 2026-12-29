@@ -1,0 +1,45 @@
+{
+  "prefix": "fit_P2h_ikba_to_ikk",
+  "variant": "P2h",
+  "free_parameters": [
+    "a",
+    "kappa",
+    "p65_scale",
+    "hill"
+  ],
+  "theta": {
+    "p65_scale": 2.154955101423193e-16,
+    "kappa": 1.0000000007177e-06,
+    "hill": 1.5464259045115683,
+    "a": 0.001303355870054262,
+    "K": 999999.9992822999,
+    "qh": 2475246.4074090584,
+    "s": 2.475246409185543,
+    "A_p65": 4.2672358983404655e-10
+  },
+  "Q": 38.57882106778554,
+  "n_obs": 6,
+  "n_params": 4,
+  "dof": 2,
+  "Q_per_dof": 19.28941053389277,
+  "chi2_tail_prob_approx": 4.1948404383837365e-09,
+  "AIC": 46.57882106778554,
+  "AICc": 86.57882106778554,
+  "near_bounds": [
+    "kappa",
+    "p65_scale"
+  ],
+  "optimizer_success": true,
+  "readout_nodes": {
+    "p65": "p50_p65",
+    "ikba": "NEMO_IKKa_IKKb"
+  },
+  "scenario": "canonical",
+  "replicates": 4096,
+  "dt": 0.02,
+  "horizon": 40.0,
+  "parameterization": "power_curvature",
+  "p65_offset_factor": null,
+  "extra_parameters": [],
+  "note": "config=study_hill.json, mapping=ikba_to_ikk, scenario=canonical, init_from=fit_P2h"
+}

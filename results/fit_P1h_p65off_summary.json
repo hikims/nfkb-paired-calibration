@@ -1,0 +1,45 @@
+{
+  "prefix": "fit_P1h_p65off",
+  "variant": "P1h",
+  "free_parameters": [
+    "a",
+    "kappa",
+    "hill"
+  ],
+  "theta": {
+    "kappa": 1.000000000705589e-06,
+    "hill": 0.9861231966436328,
+    "a": 0.0058298651911647915,
+    "p65_scale": 1.0,
+    "K": 999999.999294411,
+    "qh": 4812.798640316292,
+    "s": 0.00481279864371215,
+    "A_p65": 3850.238912253034
+  },
+  "Q": 62.49573040876905,
+  "n_obs": 6,
+  "n_params": 4,
+  "dof": 2,
+  "Q_per_dof": 31.247865204384524,
+  "chi2_tail_prob_approx": 2.6867333765729876e-14,
+  "AIC": 70.49573040876905,
+  "AICc": 110.49573040876905,
+  "near_bounds": [
+    "kappa"
+  ],
+  "optimizer_success": true,
+  "readout_nodes": {
+    "p65": "p50_p65",
+    "ikba": "IkBa_release_signal"
+  },
+  "scenario": "canonical",
+  "replicates": 4096,
+  "dt": 0.02,
+  "horizon": 40.0,
+  "parameterization": "power_curvature",
+  "p65_offset_factor": 1.172921570400321,
+  "extra_parameters": [
+    "log_f_p65"
+  ],
+  "note": "config=study_hill.json, mapping=default, scenario=canonical, init_from=fit_P1h"
+}

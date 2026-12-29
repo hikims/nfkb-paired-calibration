@@ -1,0 +1,453 @@
+{
+  "variant": "P2h",
+  "theta": {
+    "p65_scale": 2.154955101423193e-16,
+    "kappa": 1.0000000007177e-06,
+    "hill": 1.5464259045115683,
+    "a": 0.001303355870054262,
+    "K": 999999.9992822999,
+    "qh": 2475246.4074090584,
+    "s": 2.475246409185543,
+    "A_p65": 4.2672358983404655e-10
+  },
+  "objective": 38.57882106778554,
+  "objective_name": "gls_log_ratio",
+  "optimizer_success": true,
+  "free_parameters": [
+    "a",
+    "kappa",
+    "p65_scale",
+    "hill"
+  ],
+  "parameterization": "power_curvature",
+  "readout_nodes": {
+    "p65": "p50_p65",
+    "ikba": "NEMO_IKKa_IKKb"
+  },
+  "fixed_profile_parameters": {},
+  "multistart": [
+    {
+      "start_id": 0,
+      "objective": 38.57882379963964,
+      "success": true,
+      "nfev": 9,
+      "message": "`ftol` termination condition is satisfied.",
+      "initial_theta": {
+        "p65_scale": 0.10566666253299166,
+        "kappa": 1.0000000000000023e-06,
+        "hill": 1.2760854876813152,
+        "a": 0.001592949968558275,
+        "K": 999999.9999999977,
+        "qh": 72229.57538107969,
+        "s": 0.07222957538107985,
+        "A_p65": 6105.806533355065
+      },
+      "theta": {
+        "p65_scale": 1.4174579713184395e-13,
+        "kappa": 1.0000000000000023e-06,
+        "hill": 1.5462252017944766,
+        "a": 0.0013046999746388556,
+        "K": 999999.9999999977,
+        "qh": 2470938.093034406,
+        "s": 2.470938093034412,
+        "A_p65": 2.8019607172848023e-07
+      }
+    },
+    {
+      "start_id": 1,
+      "objective": 38.57882124437179,
+      "success": true,
+      "nfev": 26,
+      "message": "`xtol` termination condition is satisfied.",
+      "initial_theta": {
+        "p65_scale": 2.116111100291617,
+        "kappa": 2.0582132338986644e-06,
+        "hill": 1.5159001011887887,
+        "a": 0.0006638012175909614,
+        "K": 485858.3083278507,
+        "qh": 276833.45556458185,
+        "s": 0.5697822818289202,
+        "A_p65": 468648.27860183816
+      },
+      "theta": {
+        "p65_scale": 1.1819931449655886e-15,
+        "kappa": 1.0000001578466838e-06,
+        "hill": 1.5463774211039591,
+        "a": 0.0013036819714616237,
+        "K": 999999.8421533412,
+        "qh": 2474207.2796491035,
+        "s": 2.4742076701945175,
+        "A_p65": 2.339596835015358e-09
+      }
+    },
+    {
+      "start_id": 2,
+      "objective": 38.57882106778554,
+      "success": true,
+      "nfev": 27,
+      "message": "`xtol` termination condition is satisfied.",
+      "initial_theta": {
+        "p65_scale": 1.00000000005e-10,
+        "kappa": 1.8630277403855199e-06,
+        "hill": 0.35250288048806716,
+        "a": 0.0007014231479980696,
+        "K": 536760.6602535441,
+        "qh": 0.07340815144394142,
+        "s": 1.3676142251048422e-07,
+        "A_p65": 5.872652115808947e-12
+      },
+      "theta": {
+        "p65_scale": 2.154955101423193e-16,
+        "kappa": 1.0000000007177e-06,
+        "hill": 1.5464259045115683,
+        "a": 0.001303355870054262,
+        "K": 999999.9992822999,
+        "qh": 2475246.4074090584,
+        "s": 2.475246409185543,
+        "A_p65": 4.2672358983404655e-10
+      }
+    },
+    {
+      "start_id": 3,
+      "objective": 38.5788211474163,
+      "success": true,
+      "nfev": 23,
+      "message": "`xtol` termination condition is satisfied.",
+      "initial_theta": {
+        "p65_scale": 0.5307017081966315,
+        "kappa": 1.0000000001000005e-06,
+        "hill": 1.143956410782924,
+        "a": 0.0036039354273979217,
+        "K": 999999.9998999996,
+        "qh": 26333.917197316263,
+        "s": 0.026333917199949666,
+        "A_p65": 11180.363872099515
+      },
+      "theta": {
+        "p65_scale": 5.913515672592656e-16,
+        "kappa": 1.000000000270575e-06,
+        "hill": 1.5463947686940798,
+        "a": 0.0013035718448095905,
+        "K": 999999.999729425,
+        "qh": 2474591.881420849,
+        "s": 2.4745918820904116,
+        "A_p65": 1.1706830299242193e-09
+      }
+    }
+  ],
+  "jacobian_singular_values": [
+    72.5869434473096,
+    1.682360473694413,
+    5.18222898228552e-06,
+    0.0
+  ],
+  "jacobian_condition_number_transformed": null,
+  "near_bounds": [
+    "kappa",
+    "p65_scale"
+  ],
+  "observed_ratios": [
+    0.6952749241211329,
+    0.6763107863463882,
+    0.5554715388294803,
+    0.8385356391254514,
+    0.7365617236518337,
+    0.5259654831134061
+  ],
+  "predicted_ratios": [
+    0.8285020363458716,
+    0.6757698484273311,
+    0.5211760554038342,
+    0.8425329831054031,
+    0.7053287391913096,
+    0.5664062522357014
+  ],
+  "p65_offset_factor": null,
+  "extra_parameters": [],
+  "prediction_mc_se": [
+    0.0015846297169123966,
+    0.0024262251008480016,
+    0.0027745241558582807,
+    0.0018081405683036146,
+    0.0025718586199811734,
+    0.0027264164210331317
+  ],
+  "train_doses": [
+    50.0,
+    100.0,
+    200.0
+  ],
+  "readouts": [
+    "p65",
+    "ikba"
+  ],
+  "core_source_sha256": "da140855e8664146d4f5cc4b35075d31b548e4d81a219d5dc88f38e629c56d17",
+  "config": {
+    "analysis_label": "Fixed-GLS study, Hill variants in power-curvature parameterization (a = qh kappa^n, kappa = 1/K, n = hill)",
+    "model": {
+      "horizon": 40.0,
+      "dt": 0.02,
+      "replicates": 4096,
+      "seed": 12345,
+      "weights": "random",
+      "fixed_weight": 0.5,
+      "rb": 0.75,
+      "sigma": 0.01,
+      "alpha_scale": 1.0,
+      "beta_scale": 1.0,
+      "scenario": "canonical",
+      "feedback_on": false,
+      "isolate_branches": false,
+      "cross_branch_scale": 0.0,
+      "stimulus_level": 1.0
+    },
+    "observations": {
+      "readouts": [
+        "p65",
+        "ikba"
+      ],
+      "acknowledge_proxy_maps": true,
+      "map_status": "Exploratory assumption, not an established phosphorylation-to-state equivalence",
+      "background_fraction": {
+        "p65": 0.0,
+        "ikba": 0.0
+      },
+      "readout_nodes": {
+        "ikba": "NEMO_IKKa_IKKb"
+      }
+    },
+    "fit": {
+      "train_doses": [
+        50.0,
+        100.0,
+        200.0
+      ],
+      "objective": "gls_log_ratio",
+      "bounds": {
+        "qh": [
+          0.0,
+          100.0
+        ],
+        "K": [
+          0.1,
+          100000.0
+        ],
+        "p65_scale": [
+          0.0,
+          5.0
+        ],
+        "s": [
+          1e-05,
+          1.0
+        ],
+        "kappa": [
+          1e-06,
+          1.0
+        ],
+        "K_p65": [
+          1.0,
+          1000000.0
+        ],
+        "kappa_p65": [
+          1e-06,
+          1.0
+        ],
+        "A_p65": [
+          0.0001,
+          1000.0
+        ],
+        "hill": [
+          0.3,
+          6.0
+        ],
+        "a": [
+          1e-08,
+          10.0
+        ]
+      },
+      "initial": {
+        "qh": 1.0,
+        "K": 50.0,
+        "p65_scale": 1.0,
+        "s": 0.02,
+        "kappa": 0.02,
+        "K_p65": 50.0,
+        "kappa_p65": 0.02,
+        "A_p65": 0.5,
+        "hill": 1.0,
+        "a": 0.001
+      },
+      "multistarts": 3,
+      "max_nfev": 120,
+      "optimizer_seed": 20260915,
+      "parameterization": "power_curvature",
+      "fixed_shape": {
+        "hill": 1.0,
+        "K_p65": -1.0
+      },
+      "log_ratio_covariance": [
+        [
+          0.0028239549221845614,
+          0.0014119774610922807,
+          0.0014119774610922807,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0014119774610922807,
+          0.0028239549221845614,
+          0.0014119774610922807,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0014119774610922807,
+          0.0014119774610922807,
+          0.0028239549221845614,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0008780894723062804,
+          0.0004390447361531402,
+          0.0004390447361531402
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0004390447361531402,
+          0.0008780894723062804,
+          0.0004390447361531402
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0004390447361531402,
+          0.0004390447361531402,
+          0.0008780894723062804
+        ]
+      ],
+      "covariance_description": {
+        "estimand": "log(arithmetic treated mean / arithmetic LPS mean)",
+        "paired": {
+          "p_p65_over_p65": {
+            "sigma_within": 0.06508404092615057,
+            "df": 6,
+            "sd_mean_log_ratio": 0.05314089688916213,
+            "experiment_effects_log": [
+              -0.05717618648186762,
+              -0.0424055409921531,
+              0.09958172747401939
+            ],
+            "paired_log_ratio_mean": [
+              -0.3613208428743258,
+              -0.38892099196312646,
+              -0.5830142904267089
+            ]
+          },
+          "p_IkBa_over_IkBa": {
+            "sigma_within": 0.03629234366170667,
+            "df": 6,
+            "sd_mean_log_ratio": 0.02963257451363753,
+            "experiment_effects_log": [
+              -0.01747478007620229,
+              -0.08291518982939827,
+              0.10038996990560278
+            ],
+            "paired_log_ratio_mean": [
+              -0.1748967897388245,
+              -0.30811550845968005,
+              -0.6439242821952259
+            ]
+          }
+        },
+        "paired_shrinkage": 0.1,
+        "paired_formula": "cov(Z_c/mean(Z_c) - Z_0/mean(Z_0))/n",
+        "cross_indicator_covariance": "assumed zero",
+        "replicate_structure": "column k = independent experiment k (co-author, 2026-10-08); LPS and treated lanes of a column are paired",
+        "coverage": "conditional working covariance; nominal coverage not established",
+        "error_model": "paired",
+        "order": [
+          {
+            "readout": "p65",
+            "dose_ug_ml": 50.0
+          },
+          {
+            "readout": "p65",
+            "dose_ug_ml": 100.0
+          },
+          {
+            "readout": "p65",
+            "dose_ug_ml": 200.0
+          },
+          {
+            "readout": "ikba",
+            "dose_ug_ml": 50.0
+          },
+          {
+            "readout": "ikba",
+            "dose_ug_ml": 100.0
+          },
+          {
+            "readout": "ikba",
+            "dose_ug_ml": 200.0
+          }
+        ],
+        "observed_log_ratios": [
+          -0.36344793736121017,
+          -0.3911025654727006,
+          -0.5879379064454802,
+          -0.17609819519283856,
+          -0.305762239867572,
+          -0.6425196898550122
+        ],
+        "fixed_during_optimization": true,
+        "model_mc_error": "excluded from statistical weights; evaluated in separate numerical diagnostics"
+      },
+      "free_p65_offset": false
+    },
+    "prediction_doses": [
+      0.0,
+      25.0,
+      50.0,
+      75.0,
+      100.0,
+      150.0,
+      200.0
+    ],
+    "interpretation": {
+      "model_time_unit": "uncalibrated; horizon=40 is not 40 laboratory minutes and is not an assumed equilibrium",
+      "stimulus": "Original canonical scenario used as effective LPS upstream-input surrogate, not a literal assertion that LPS stimulates TNFR/IL1R",
+      "noise": "sigma and uniform edge-weight ensemble are fixed assumptions; not inferred from WB SD",
+      "uncertainty": "Fixed working GLS, explicit replicate assumptions. No automatic biological p-values or confidence intervals.",
+      "parameterization": "a is the coefficient of the low-concentration power law rho_j a c^n of the treatment input and kappa = 1/K its curvature; kappa at its lower bound means no saturation of the upstream input over the tested range, with a and n still identified.",
+      "hill": "common Hill exponent of the treatment input at all sites (P1h/P2h/P4ah); hill = 1 recovers the hyperbolic input of P1/P2/P4a"
+    },
+    "project_root": "..",
+    "dataset": {
+      "data": "data/western_blot.csv",
+      "metadata": "data/metadata.json"
+    },
+    "error_model": {
+      "name": "paired",
+      "paired_shrinkage": 0.1,
+      "status": "paired design confirmed by the experimental co-author (Manuscript_R1.docx Section 2.3, 2026-10-08); independent_pooled kept as a sensitivity alternative"
+    }
+  },
+  "notes": [
+    "Experimental replicate independence is not inferred from source column labels.",
+    "No biological confidence interval or significance test follows from this default objective.",
+    "Profile curves diagnose conditional objective shape, not validated molecular targets.",
+    "MC standard errors are numerical errors under fixed assumptions, not experimental uncertainty.",
+    "Parameter close to declared bound(s): kappa, p65_scale"
+  ],
+  "max_preprojection_violation_count_in_evaluations": 0
+}

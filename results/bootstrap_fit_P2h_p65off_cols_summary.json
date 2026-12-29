@@ -7,9 +7,9 @@
   "resample": "columns",
   "Q_observed_null": 5.48131826447804,
   "gof_p_value_mc": 0.19,
-  "gof_p_value_chi2_approx": 0.06452780051923022,
+  "gof_p_value_chi2_approx": 0.019220758387440307,
   "joint_threshold_95_mc": 21.121522231498634,
-  "joint_threshold_chi2": 9.487729036781154,
+  "joint_threshold_chi2": 11.070497693516351,
   "profile_threshold_95_mc": {
     "a": 4.865053103342022,
     "kappa": 2.9839510041516064,

@@ -123,7 +123,8 @@ def bootstrap_summary(out: pd.DataFrame, r0: dict, alt: dict | None, null_name: 
                       variance_df: int, resample: str, profile_cal: bool, n_obs: int) -> dict:
     """Summary of a parametric-bootstrap table (calc_11; also used by calc_25 after merging shards)."""
     from scipy.stats import chi2
-    n_par = len(r0["free_parameters"]); q_obs_null = r0["objective"]
+    n_par = len(r0["free_parameters"]) + len(r0.get("extra_parameters", []))   # the scale factor f counts as a free parameter
+    q_obs_null = r0["objective"]
     summary = {"null": null_name, "alt": alt_name, "n": n, "bootstrap_replicates_per_fit": replicates, "variance_df": variance_df, "resample": resample,
                "Q_observed_null": q_obs_null, "gof_p_value_mc": float(np.mean(out.Q_null_refit >= q_obs_null)),
                "gof_p_value_chi2_approx": float(chi2.sf(q_obs_null, n_obs - n_par)),
